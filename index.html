@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="it" data-veste="notte">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="ENNOUS costruisce una rete privata sui dati della tua azienda e, per ogni domanda, sceglie fra centinaia di modelli quelli adatti, li mette alla prova e ricorda che cosa ha funzionato.">
+  <meta name="color-scheme" content="dark light">
+  <script>try{if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.veste="chiaro"}catch(e){}</script>
+  <title>ENNOUS · L’intelligenza che governa le intelligenze</title>
+  <link rel="preload" href="fonts/michroma-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="valori.css">
+  <link rel="stylesheet" href="stile.css">
+  <script src="vendor/three.min.js" defer></script>
+  <script src="rete.js" defer></script>
+  <script src="campo.js" defer></script>
+  <script src="sito.js" defer></script>
+</head>
+<body>
+  <canvas id="rete" aria-hidden="true"></canvas>
+  <div class="fondo-statico" aria-hidden="true"></div>
+  <a class="skip" href="#problema" data-copy="skip">Salta al contenuto</a>
+
+  <header class="testata">
+    <a class="marca" href="#inizio" aria-label="ENNOUS · Plantiverse">ENNOUS<span class="marca-sep" aria-hidden="true"> · </span><span class="marca-casa">Plantiverse</span></a>
+    <nav class="nav" aria-label="ENNOUS">
+      <a href="#problema" data-copy="navProb">Il problema</a>
+      <a href="#soluzione" data-copy="navSol">La soluzione</a>
+      <a href="#pipeline" data-copy="navPipe">La pipeline</a>
+      <a href="#vantaggi" data-copy="navVan">Vantaggi</a>
+      <a href="#domande" data-copy="navDom">Domande</a>
+      <a href="#contatti" data-copy="navCon">Contatti</a>
+    </nav>
+    <button class="pill" id="snd" type="button" aria-pressed="false" hidden>Suono no</button>
+    <select id="lingua" aria-label="Lingua">
+      <option value="it" lang="it">IT</option>
+      <option value="en" lang="en">EN</option>
+    </select>
+  </header>
+
+  <main>
+    <!-- APERTURA: la rete dei dati nasce da un punto, poi la rete dei modelli -->
+    <section id="inizio" class="eroe" data-scena="vivo">
+      <div id="tl" aria-hidden="true"><canvas id="tlc"></canvas></div>
+      <div id="panel">
+        <div class="view" id="vSoglia" data-off>
+          <div class="eyebrow" data-copy="sogliaEye">ENNOUS · RETE PRIVATA</div>
+          <p class="say" data-copy="sogliaSay">Ogni conoscenza comincia da un punto</p>
+          <p class="fine" data-copy="sogliaFine">ENNOUS costruisce una rete privata sui dati della tua azienda e, per ogni domanda, mette al lavoro i modelli giusti. Guarda come nasce.</p>
+          <button class="big" id="accendi" type="button" data-copy="accendi">ACCENDI</button>
+          <p class="priv" data-copy="sogliaPriv">Meglio con le cuffie. Fra poco parte da sola, senza suono.</p>
+        </div>
+
+        <div class="view" id="vBuild" data-off>
+          <div class="eyebrow" data-copy="buildEye">COSTRUZIONE · DATI DI ESEMPIO</div>
+          <p class="say" id="say" aria-live="polite"></p>
+          <div id="log" aria-hidden="true"></div>
+          <button class="pill" id="salta" type="button" hidden data-copy="salta">Salta</button>
+        </div>
+
+        <div class="view hello" id="vHello" data-off>
+          <h1 id="h1" aria-label="ENNOUS, la rete privata sui dati della tua azienda"></h1>
+          <p class="facts" data-copy="helloFacts">I punti chiari sono i dati di un’azienda, ognuno al suo posto nel tempo. Intorno, la seconda rete: i modelli, un colore per famiglia. I filamenti fra le due sono le domande che la regia assegna.</p>
+          <div class="count">
+            <div><b data-numero="metodi_distinti"></b><span data-copy="cMetodi">metodi distinti</span></div>
+            <div><b data-numero="famiglie"></b><span data-copy="cFamiglie">famiglie</span></div>
+            <div><b data-numero="casi_misurati"></b><span data-copy="cCasi">casi misurati</span></div>
+          </div>
+          <div class="sec" data-copy="secFonti">LE FONTI DEI DATI</div>
+          <div class="chips" id="fonti"></div>
+          <div class="sec" data-copy="secFam">LE FAMIGLIE DI MODELLI</div>
+          <div class="chips" id="famiglie"></div>
+          <div class="later">
+            <a class="big" href="#problema" data-copy="scopri">SCOPRI COME FUNZIONA</a>
+            <a class="link" href="#contatti" data-copy="parliamo">Parliamo del tuo caso</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IL PROBLEMA -->
+    <section id="problema" class="sezione" data-scena="nascosta">
+      <div class="contenuto">
+        <p class="micro" data-copy="probLabel">IL PROBLEMA</p>
+        <h2 data-copy="probTitle">Molti dati. Molti modelli. Nessuna regia.</h2>
+        <p class="lead" data-copy="probLead">Le aziende hanno più dati e più metodi di analisi che mai. Manca chi decide, domanda per domanda, quale metodo usare, e chi si ricorda com’è andata.</p>
+        <div class="schede">
+          <article><h3 data-copy="p1t">Quale modello usare?</h3><p data-copy="p1">Per ogni domanda esistono decine di metodi possibili. Sceglierne uno per abitudine vuol dire non sapere se era quello giusto.</p></article>
+          <article><h3 data-copy="p2t">Provarli tutti costa troppo.</h3><p data-copy="p2">Eseguire ogni metodo su ogni domanda richiede tempo e calcolo che quasi nessuno può permettersi.</p></article>
+          <article><h3 data-copy="p3t">Le chat generaliste non conoscono la tua azienda.</h3><p data-copy="p3">Le grandi chat che tutti usano per scrivere e cercare rispondono con ciò che hanno imparato dal web, girano sui server di poche grandi aziende e non mostrano come hanno scelto.</p></article>
+          <article><h3 data-copy="p4t">Ogni progetto riparte da zero.</h3><p data-copy="p4">Quello che ha funzionato l’anno scorso resta in una cartella: il caso successivo non lo sa.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LA SOLUZIONE: due reti, sei passi; la scena dietro cambia con il passo -->
+    <section id="soluzione" class="soluzione">
+      <article class="passo" data-scena="dati">
+        <div class="carta">
+          <p class="micro" data-copy="solLabel">LA SOLUZIONE</p>
+          <h2 data-copy="solTitle">Due reti che lavorano insieme.</h2>
+          <p data-copy="solBody">ENNOUS costruisce due reti private: quella dei tuoi dati e quella dei modelli. Fra le due c’è una regia che, per ogni domanda, sceglie pochi modelli, li mette alla prova e ricorda il risultato.</p>
+          <ul class="legenda">
+            <li><i class="dot dati"></i><span data-copy="legDati">punti chiari: i tuoi dati</span></li>
+            <li><i class="dot modelli"></i><span data-copy="legModelli">punti colorati: i modelli</span></li>
+            <li><i class="dot ponte"></i><span data-copy="legPonti">filamenti fra le due: il lavoro assegnato</span></li>
+          </ul>
+          <p class="micro passo-n" data-copy="n1">PASSO 1 DI 7</p>
+          <h3 data-copy="s1t">I tuoi dati diventano una rete.</h3>
+          <p data-copy="s1">Sensori, gestionale, documenti, serie storiche, immagini. Ogni dato diventa un punto al suo posto nel tempo e i filamenti uniscono quelli che si somigliano. I dati restano nel tuo ambiente.</p>
+        </div>
+      </article>
+      <article class="passo" data-scena="modelli">
+        <div class="carta">
+          <p class="micro passo-n" data-copy="n2">PASSO 2 DI 7</p>
+          <h3 data-copy="s2t">Intorno, la rete dei modelli.</h3>
+          <p data-copy="s2">Previsione, statistica, causalità, ottimizzazione, anomalie, fisica dei sistemi: centinaia di metodi, un colore per famiglia. Nessuno è il migliore sempre, per questo stanno in rete e non in fila.</p>
+        </div>
+      </article>
+      <article class="passo" data-scena="domanda">
+        <div class="carta">
+          <p class="micro passo-n" data-copy="n3">PASSO 3 DI 7</p>
+          <h3 data-copy="s3t">Arriva una domanda.</h3>
+          <p data-copy="s3">Per esempio: quanta energia produrrà l’impianto domani? La regia accende la parte di rete che riguarda la domanda e convoca pochi candidati, non tutto il catalogo.</p>
+        </div>
+      </article>
+      <article class="passo" data-scena="prova">
+        <div class="carta">
+          <p class="micro passo-n" data-copy="n4">PASSO 4 DI 7</p>
+          <h3 data-copy="s4t">Resta chi regge la prova.</h3>
+          <p data-copy="s4">I candidati vengono provati su dati che non hanno mai visto. Chi sbaglia troppo si spegne, in rosso nella scena. Restano i modelli che reggono, con un’incertezza dichiarata.</p>
+        </div>
+      </article>
+      <article class="passo" data-scena="catena">
+        <div class="carta">
+          <p class="micro passo-n" data-copy="n5">PASSO 5 DI 7</p>
+          <h3 data-copy="sCt">I modelli si mettono in fila.</h3>
+          <p data-copy="sC">Una domanda vera chiede dati di tipo diverso: immagini, segnali dei sensori, serie dell’energia. Ognuno va al modello adatto, che passa il risultato al successivo: fusione, previsione, incertezza. Vince la catena, non il singolo modello.</p>
+        </div>
+      </article>
+      <article class="passo" data-scena="memoria">
+        <div class="carta">
+          <p class="micro passo-n" data-copy="n6">PASSO 6 DI 7</p>
+          <h3 data-copy="s5t">La rete ricorda.</h3>
+          <p data-copy="s5">Il legame fra quel tipo di domanda e i modelli che hanno funzionato si rafforza. Quando arriva una domanda simile la rete sa già da dove partire, e spende meno calcolo.</p>
+        </div>
+      </article>
+      <article class="passo" data-scena="emerge">
+        <div class="carta">
+          <p class="micro passo-n" data-copy="n7">PASSO 7 DI 7</p>
+          <h3 data-copy="s6t">Emerge conoscenza nuova.</h3>
+          <p data-copy="s6">A volte la rete trova un legame fra fonti lontane che nessun modello singolo vedeva. Non lo prende per vero: lo propone come ipotesi, scrive prima il criterio di successo e lo mette alla prova.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- LA PIPELINE: dati diversi, modelli diversi in serie, scelti per obiettivo -->
+    <section id="pipeline" class="sezione" data-scena="nascosta">
+      <div class="contenuto">
+        <p class="micro" data-copy="pipeLabel">LA PIPELINE</p>
+        <h2 data-copy="pipeTitle">Vince la catena, non il modello.</h2>
+        <p class="lead" data-copy="pipeLead">Nei casi veri i dati non sono mai di un solo tipo. Nel lavoro di Plantiverse sulle piante arrivano insieme immagini multispettrali, riprese da satellite, segnali in frequenza dai sensori e serie meteo. Nessun modello singolo li legge tutti: ogni dato va al modello adatto, che passa il risultato al successivo, fino alla decisione.</p>
+        <div class="pipe">
+          <div class="obiettivi">
+            <span class="micro" data-copy="pipeObj">IL TUO OBIETTIVO</span>
+            <div class="scelte" id="obiettivi" role="group" aria-label="Obiettivo"></div>
+          </div>
+          <div class="campo" id="campo">
+            <div class="campo-testa micro"><span data-copy="campoFasi">DATI → CATALOGO → REGIA → FUSIONE → DECISIONE</span><span id="campo-stato"></span></div>
+            <canvas id="campo-tela" aria-hidden="true"></canvas>
+            <div class="campo-tip" id="campo-tip" hidden></div>
+            <p class="campo-nota" data-copy="campoNota">Passa sopra un punto o toccalo. Accesi: i modelli che la regia ha scelto per il tuo obiettivo. In penombra: il resto del catalogo, che resta fermo e non consuma. Le particelle sono i dati che viaggiano verso la decisione. È uno schema: punti, nomi e collegamenti sono di esempio.</p>
+          </div>
+          <p class="micro catena-t" data-copy="catenaT">LA CATENA ACCESA, PASSO PER PASSO</p>
+          <div class="flusso" id="flusso">
+            <svg class="fili" id="fili" aria-hidden="true"></svg>
+          </div>
+          <p class="pipe-nota" id="pipe-nota" aria-live="polite"></p>
+          <p class="micro pipe-fine" data-copy="pipeFine">ILLUSTRAZIONE · NOMI DEI METODI E COLLEGAMENTI DI ESEMPIO</p>
+        </div>
+        <div class="schede tre">
+          <article><h3 data-copy="pc1t">Modelli diversi per dati diversi</h3><p data-copy="pc1">Le immagini chiedono modelli di visione, i segnali in frequenza un’analisi spettrale, le serie storiche modelli del tempo. Un modello solo legge bene una cosa e male tutte le altre.</p></article>
+          <article><h3 data-copy="pc2t">La rete sceglie per il tuo obiettivo</h3><p data-copy="pc2">Precisione, incertezza affidabile, addestramento veloce o calcolo minimo: cambia l’obiettivo e cambia la catena. La regia compone quella che lo soddisfa.</p></article>
+          <article><h3 data-copy="pc3t">Continua finché non ci arriva</h3><p data-copy="pc3">La rete prova catene candidate e continua a cercare finché una non raggiunge l’obiettivo su dati che non ha mai visto. Se con i dati che hai non si può, te lo dice.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- I VANTAGGI: numeri firmati -->
+    <section id="vantaggi" class="sezione" data-scena="nascosta">
+      <div class="contenuto">
+        <p class="micro" data-copy="vanLabel">I VANTAGGI</p>
+        <h2 data-copy="vanTitle">Che cosa ottieni.</h2>
+        <p class="lead" data-copy="vanLead">Ogni cifra viene da un file firmato che la piattaforma rigenera dai propri registri. Sotto ogni cifra c’è la sua definizione.</p>
+        <div class="schede vantaggi">
+          <article class="primo"><span class="simbolo" aria-hidden="true">◎</span><h3 data-copy="v5t">I dati restano tuoi</h3><p data-copy="v5">Nessuna dipendenza da piattaforme di altre aziende o da decisioni di governi che non controlli. Il calcolo gira nel tuo ambiente: tuoi server, cloud privato o una macchina isolata.</p></article>
+          <article><strong class="cifra" data-numero="risparmio_calcolo_mediana"></strong><h3 data-copy="v1t">di calcolo risparmiato</h3><p data-copy="v1">Rispetto a eseguire tutti i candidati: la regia ne convoca pochi.</p><small data-definizione="risparmio_calcolo_mediana"></small></article>
+          <article><strong class="cifra" data-numero="modelli_per_decisione_mediana"></strong><h3 data-copy="v2t">modelli in gara per decisione</h3><p data-copy="v2">Il catalogo non gareggia tutto a ogni domanda: il resto non consuma.</p><small data-definizione="modelli_per_decisione_mediana"></small></article>
+          <article><strong class="cifra" data-numero="casi_copertura_entro_tolleranza"></strong><h3 data-copy="v3t">casi in cui l’incertezza tiene</h3><p data-copy="v3">L’intervallo dichiarato contiene davvero il risultato, entro la tolleranza.</p><small data-definizione="casi_copertura_entro_tolleranza"></small></article>
+          <article><strong class="cifra" data-numero="metodi_distinti"></strong><h3 data-copy="v4t">metodi distinti, nessun fornitore unico</h3><p data-copy="v4">Entra in gara chiunque sappia rispondere, resta chi regge la prova.</p><small data-definizione="metodi_distinti"></small></article>
+          <article><span class="simbolo" aria-hidden="true">✓</span><h3 data-copy="v6t">Ogni scelta è verificabile</h3><p data-copy="v6">Un registro firmato conserva domanda, candidati, scelte, costi e impronte dei dati, non i dati.</p></article>
+        </div>
+        <p class="micro impronta" id="numeri-impronta"></p>
+      </div>
+    </section>
+
+    <!-- DOMANDE -->
+    <section id="domande" class="sezione" data-scena="nascosta">
+      <div class="contenuto stretto">
+        <p class="micro" data-copy="domLabel">DOMANDE FREQUENTI</p>
+        <h2 data-copy="domTitle">Le domande che ci fanno.</h2>
+        <div class="faq">
+          <details><summary data-copy="q1">Che cos’è ENNOUS, in una frase?</summary><p data-copy="a1">Una rete privata che, per ogni domanda della tua azienda, sceglie fra centinaia di modelli quelli adatti, li mette alla prova sui tuoi dati e ricorda che cosa ha funzionato.</p></details>
+          <details><summary data-copy="q2">In che cosa è diversa dalle grandi chat che si usano ogni giorno?</summary><p data-copy="a2">Quelle chat sono uguali per tutti: un solo grande modello, conoscenza presa dal web, server di chi le vende. ENNOUS nasce sui tuoi dati, compone molti metodi diversi in una catena scelta per il tuo obiettivo e mostra come ha scelto.</p></details>
+          <details><summary data-copy="q3">Dove finiscono i miei dati?</summary><p data-copy="a3">Da nessuna parte: il calcolo gira nel tuo ambiente e il registro conserva le impronte dei dati, non i dati. Alla fine di una prova i dati ti vengono restituiti o cancellati.</p></details>
+          <details><summary data-copy="q4">Che cosa vuol dire «rete dei modelli»?</summary><p data-copy="a4">I metodi di analisi non stanno in un elenco: sono collegati per famiglia e per esperienza. La rete sa quali hanno funzionato su domande simili e parte da lì.</p></details>
+          <details><summary data-copy="q5">Perché una catena di modelli e non il modello migliore?</summary><p data-copy="a5">Perché nei casi veri il modello migliore da solo non esiste: immagini, segnali e serie storiche chiedono modelli diversi, messi in serie. ENNOUS compone la catena in funzione del tuo obiettivo (precisione, incertezza affidabile, addestramento veloce o calcolo minimo) e continua a cercare finché non lo raggiunge. Se con i dati che hai non è raggiungibile, te lo dice.</p></details>
+          <details><summary data-copy="q6">Che cosa serve per cominciare?</summary><p data-copy="a6">Una domanda che conta e i dati che hai. Facciamo una prova su un tuo caso, nel luogo di calcolo che concordiamo insieme; il costo lo definiamo dopo un colloquio.</p></details>
+          <details><summary data-copy="q7">Da dove vengono i numeri?</summary><p data-copy="a7">Da un file che la piattaforma rigenera dai propri registri e firma: in fondo ai vantaggi c’è la sua impronta. Nei progetti, il cliente vede i registri del proprio caso.</p></details>
+          <details><summary data-copy="q8">Chi c’è dietro?</summary><p data-copy="a8">ENNOUS è sviluppata a Roma da Ecobubble S.R.L. e Plantiverse S.R.L., startup innovativa. È nata sulle piante: leggere sistemi vivi, rumorosi e mai uguali.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTORI -->
+    <section id="settori" class="sezione" data-scena="nascosta">
+      <div class="contenuto">
+        <p class="micro" data-copy="setLabel">DOVE L’ABBIAMO MESSA ALLA PROVA</p>
+        <h2 data-copy="setTitle">Settori diversi, la stessa regia.</h2>
+        <p class="lead"><strong data-numero="casi_misurati"></strong> <span data-copy="setBody">casi misurati su dati che i modelli non avevano mai visto.</span></p>
+        <div class="settori">
+          <article style="--c: var(--meta)"><h3 data-copy="e1t">Energia</h3><p data-copy="e1">Produzione eolica e fotovoltaica.</p></article>
+          <article style="--c: var(--viola)"><h3 data-copy="e2t">Finanza</h3><p data-copy="e2">Prestiti, liquidità, volatilità dei mercati.</p></article>
+          <article style="--c: var(--rosso)"><h3 data-copy="e3t">Antifrode</h3><p data-copy="e3">Transazioni con carta e integrità dei fascicoli.</p></article>
+          <article style="--c: var(--geo)"><h3 data-copy="e4t">Ambiente</h3><p data-copy="e4">Qualità dell’aria e portata dei fiumi.</p></article>
+          <article style="--c: var(--bio)"><h3 data-copy="e5t">Agroalimentare</h3><p data-copy="e5">Qualità del vino, colture e suolo.</p></article>
+          <article style="--c: var(--laser)"><h3 data-copy="e6t">Geofisica</h3><p data-copy="e6">Sismica, accelerogrammi, sottosuolo.</p></article>
+          <article style="--c: var(--meta)"><h3 data-copy="e7t">Mobilità</h3><p data-copy="e7">Volumi di traffico.</p></article>
+          <article style="--c: var(--rosso)"><h3 data-copy="e8t">Rischi globali</h3><p data-copy="e8">Segnali di crisi, epidemie, conflitti.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATTI -->
+    <section id="contatti" class="sezione" data-scena="nascosta">
+      <div class="contenuto">
+        <p class="micro" data-copy="conLabel">COME SI COMINCIA</p>
+        <h2 data-copy="conTitle">Costruiamo la tua rete.</h2>
+        <p class="lead" data-copy="conBody">Raccontaci una domanda che conta e i dati che hai. Ti mostriamo come la rete si calibra sul tuo caso e come si mette alla prova, prima di qualsiasi impegno.</p>
+        <p><a class="pulsante pieno grande" href="mailto:info@plantiverse.it?subject=ENNOUS"><span data-copy="writeUs">Scrivici</span><span aria-hidden="true">→</span></a></p>
+        <div class="schede tre">
+          <article><h3 data-copy="whoTitle">Chi c’è dietro</h3><p data-copy="whoBody">ENNOUS è sviluppata a Roma da Ecobubble S.R.L. e Plantiverse S.R.L., startup innovativa.</p></article>
+          <article><h3 data-copy="dataTitle">I tuoi dati</h3><p data-copy="dataBody">Il calcolo gira nel tuo ambiente. Il registro firmato conserva domanda, candidati, scelte, costi e impronte dei dati, non i dati.</p></article>
+          <article><h3 data-copy="mailTitle">Scrivi a</h3><p><a href="mailto:info@plantiverse.it?subject=ENNOUS">info@plantiverse.it</a></p></article>
+        </div>
+      </div>
+    </section>
+    <noscript><p class="contenuto">ENNOUS costruisce una rete privata sui dati della tua azienda e, per ogni domanda, sceglie i modelli adatti, li mette alla prova e ricorda che cosa ha funzionato. Per la scena animata e i numeri firmati serve JavaScript.</p></noscript>
+  </main>
+  <footer><a class="marca" href="#inizio">ENNOUS<span class="marca-sep" aria-hidden="true"> · </span><span class="marca-casa">Plantiverse</span></a><span data-copy="footer">L’intelligenza che governa le intelligenze</span><span class="micro legale"><span data-copy="sviluppo">Sviluppata da Ecobubble S.R.L. e Plantiverse S.R.L.</span> · Plantiverse S.R.L. startup innovativa · Roma · P.IVA 17762971004</span></footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+ "sha256": "f1240d01376e6ac88e84c285f0ed0a5257b73b518ca7bc5c0e81136babf2d1af",
+ "nota": "estratto pubblico: l'impronta e quella del file firmato completo",
+ "contenuto": {
+  "versione": 1,
+  "numeri": [
+   {
+    "id": "metodi_distinti",
+    "valore": 400,
+    "unita": "metodi",
+    "definizione": "metodi distinti con almeno un'implementazione verificata; le varianti dello stesso metodo contano una volta"
+   },
+   {
+    "id": "metodi_registrati",
+    "valore": 420,
+    "unita": "metodi",
+    "definizione": "metodi registrati nel catalogo, compresi quelli in coda di verifica"
+   },
+   {
+    "id": "famiglie",
+    "valore": 85,
+    "unita": "famiglie",
+    "definizione": "classi distinte fra i metodi contati"
+   },
+   {
+    "id": "casi_misurati",
+    "valore": 30,
+    "unita": "casi",
+    "definizione": "casi con errore misurato su dati mai visti e confronto con il miglior singolo"
+   },
+   {
+    "id": "risparmio_calcolo_mediana",
+    "valore": 0.8055,
+    "unita": "frazione",
+    "n": 30,
+    "definizione": "mediana del calcolo risparmiato rispetto a eseguire tutti i candidati, sugli stessi casi"
+   },
+   {
+    "id": "modelli_per_decisione_mediana",
+    "valore": 1.66,
+    "unita": "modelli",
+    "n": 30,
+    "definizione": "mediana fra i casi del numero medio di modelli in gara per decisione; il catalogo non gareggia tutto a ogni decisione"
+   },
+   {
+    "id": "casi_copertura_entro_tolleranza",
+    "valore": 29,
+    "unita": "casi",
+    "n": 30,
+    "definizione": "casi in cui la copertura misurata dell'intervallo sta entro la tolleranza dichiarata"
+   },
+   {
+    "id": "esiti_contro_miglior_singolo",
+    "valore": {
+     "meglio": 0,
+     "pari": 24,
+     "peggio": 6
+    },
+    "unita": "casi",
+    "n": 30,
+    "definizione": "errore del governo contro il miglior singolo scelto a posteriori: meglio, pari o peggio con intervallo al 95%"
+   }
+  ]
+ }
+}
